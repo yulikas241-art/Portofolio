@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio | Yulikasari, S.E.</title>
+  <style>
+    :root {
+      --bg-primary: #F8FAFC;
+      --bg-secondary: #EFF6FF;
+      --bg-card: #FFFFFF;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --accent: #2563EB;
+      --accent-soft: #DBEAFE;
+      --accent-hover: #1D4ED8;
+      --border: #E2E8F0;
+      --shadow: 0 10px 30px -10px rgba(30, 58, 138, 0.08);
+      --lanyard-strap: #1E3A8A;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #0B1120;
+      --bg-secondary: #111827;
+      --bg-card: #1E293B;
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --accent: #60A5FA;
+      --accent-soft: rgba(96, 165, 250, 0.15);
+      --accent-hover: #93C5FD;
+      --border: #334155;
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+      --lanyard-strap: #3B82F6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Sticky Header / Toggle Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 250, 252, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s ease;
+    }
+
+    [data-theme="dark"] header {
+      background: rgba(11, 17, 32, 0.88);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 0.25rem;
+      background: var(--bg-secondary);
+      padding: 0.25rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .nav-pills a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-pills a:hover,
+    .nav-pills a.active {
+      background: var(--bg-card);
+      color: var(--accent);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .controls {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .toggle-btn {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .toggle-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Sections / Slides */
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3.25rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Slide 1: Hero & Interactive Lanyard (No excessive blank space) */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      align-items: center;
+      gap: 2.25rem;
+      padding-top: 2rem;
+      padding-bottom: 3rem;
+    }
+
+    .hero-text h1 {
+      font-size: 2.35rem;
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-text h1 span {
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      margin-bottom: 1.5rem;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 0.7rem 1.35rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #0B1120;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      padding: 0.7rem 1.35rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Lanyard Visual & Touch/Mouse Swing Physics */
+    .lanyard-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      position: relative;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .lanyard-hook {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 5px var(--accent-soft);
+      z-index: 3;
+    }
+
+    .lanyard-swing {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+      cursor: grab;
+      touch-action: pan-y;
+      will-change: transform;
+    }
+
+    .lanyard-swing:active {
+      cursor: grabbing;
+    }
+
+    .lanyard-strap {
+      width: 24px;
+      height: 58px;
+      background: linear-gradient(180deg, var(--lanyard-strap) 0%, var(--accent) 100%);
+      border-radius: 0 0 4px 4px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lanyard-strap::after {
+      content: "UBB";
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      writing-mode: vertical-rl;
+    }
+
+    .lanyard-clip {
+      width: 32px;
+      height: 12px;
+      background: #94A3B8;
+      border-radius: 4px;
+      margin-top: -2px;
+      z-index: 2;
+    }
+
+    .id-card {
+      width: 256px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-top: -4px;
+      text-align: center;
+      position: relative;
+    }
+
+    .id-card-header {
+      background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+      height: 68px;
+      position: relative;
+    }
+
+    .id-card-hole {
+      width: 42px;
+      height: 7px;
+      background: var(--bg-primary);
+      border-radius: 999px;
+      margin: 0 auto;
+      position: relative;
+      top: 9px;
+    }
+
+    .id-photo-wrapper {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 4px solid var(--bg-card);
+      margin: -48px auto 0.65rem;
+      overflow: hidden;
+      background: var(--bg-secondary);
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      cursor: pointer;
+    }
+
+    .id-photo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-edit-badge {
+      position: absolute;
+      bottom: 0;
+      inset-x: 0;
+      background: rgba(15, 23, 42, 0.68);
+      color: #FFFFFF;
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 2px 0;
+      opacity: 0.9;
+    }
+
+    .id-body {
+      padding: 0 1.15rem 1.25rem;
+    }
+
+    .id-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .id-major {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 0.1rem;
+    }
+
+    .id-gpa {
+      display: inline-block;
+      margin-top: 0.45rem;
+      padding: 0.22rem 0.7rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .id-univ {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 0.55rem;
+      padding-top: 0.55rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .lanyard-hint {
+      margin-top: 0.65rem;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.35rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card-subtitle {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      background: var(--bg-secondary);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .card ul {
+      padding-left: 1.15rem;
+      margin-top: 0.75rem;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .card ul li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* Research Spotlight & Evidence Showcase */
+    .research-box {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .evidence-preview {
+      background: var(--bg-secondary);
+      border: 1px dashed var(--accent);
+      border-radius: 14px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .evidence-thumb {
+      width: 100%;
+      min-height: 145px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #DBEAFE 0%, #EFF6FF 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #1E3A8A;
+      margin-bottom: 0.85rem;
+      padding: 1rem;
+      overflow: hidden;
+    }
+
+    .evidence-thumb img {
+      max-width: 100%;
+      max-height: 180px;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    [data-theme="dark"] .evidence-thumb {
+      background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+      color: #93C5FD;
+    }
+
+    /* Badges for Skills */
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+    }
+
+    .badge {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    /* Contact Section (Non-duplicated: Left = Email & Info, Right = Direct WhatsApp Message) */
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .form-group {
+      margin-bottom: 0.85rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    /* Modal Lightbox */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 580px;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .cert-placeholder {
+      border: 2px dashed var(--accent);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      background: var(--bg-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .cert-placeholder img {
+      max-width: 100%;
+      max-height: 300px;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.75rem 1rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .grid-2,
+      .grid-3,
+      .research-box {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 1.5rem;
+        padding-bottom: 2.25rem;
+        gap: 1.75rem;
+      }
+
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+
+      .lanyard-stage {
+        margin-top: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigasi & Toggle -->
+  <header>
+    <div class="nav-container">
+      <a href="#beranda" class="brand">Yulikasari, S.E.</a>
+
+      <nav class="nav-pills" aria-label="Navigasi Utama">
+        <a href="#beranda" data-i18n="nav_home">Beranda</a>
+        <a href="#pengalaman" data-i18n="nav_exp">Pengalaman</a>
+        <a href="#riset" data-i18n="nav_research">Proyek & Riset</a>
+        <a href="#publikasi" data-i18n="nav_pub">Publikasi</a>
+        <a href="#keahlian" data-i18n="nav_skills">Keahlian</a>
+        <a href="#kontak" data-i18n="nav_contact">Hubungi Saya</a>
+      </nav>
+
+      <div class="controls">
+        <button class="toggle-btn" id="langToggle" title="Ganti Bahasa">ID / EN</button>
+        <button class="toggle-btn" id="themeToggle" title="Ganti Tema">☀ Terang</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SLIDE 1: BERANDA & INTERACTIVE LANYARD -->
+  <section id="beranda" class="hero">
+    <div class="hero-text">
+      <span class="section-tag" data-i18n="hero_badge">Operasional Logistik • Administrasi • Riset Ekonomi</span>
+      <h1 data-i18n="hero_title">Halo, Saya <span>Yulikasari</span></h1>
+      <p class="hero-desc" data-i18n="hero_desc">
+        Lulusan S1 Ekonomi Universitas Bangka Belitung dengan pengalaman mendukung penyaluran logistik pangan (beras Bulog), riset rantai pasok komoditas, serta analisis data ekonomi. Terbiasa mengelola pendataan lapangan, verifikasi dokumen, dan pelaporan terstruktur menggunakan Microsoft Office. Teliti, adaptif, berorientasi pada target, dan siap ditempatkan di seluruh wilayah operasional Indonesia.
+      </p>
+      <div class="hero-actions">
+        <a href="#kontak" class="btn-primary" data-i18n="hero_cta_contact">Hubungi Saya</a>
+        <a href="#pengalaman" class="btn-outline" data-i18n="hero_cta_exp">Lihat Pengalaman</a>
+      </div>
+    </div>
+
+    <!-- Lanyard Interaktif (Bisa digoyang via sentuhan jari & mouse + klik foto untuk unggah foto sendiri) -->
+    <div class="lanyard-stage">
+      <div class="lanyard-hook"></div>
+      <div class="lanyard-swing" id="lanyardCard">
+        <div class="lanyard-strap"></div>
+        <div class="lanyard-clip"></div>
+        <div class="id-card">
+          <div class="id-card-header">
+            <div class="id-card-hole"></div>
+          </div>
+          <div class="id-photo-wrapper" onclick="document.getElementById('photoUploadInput').click()" title="Klik untuk mengganti foto">
+            <img
+              id="profilePhotoImg"
+              src="foto.jpg"
+              alt="Foto Profil Yulikasari"
+            />
+          </div>
+          <input type="file" id="photoUploadInput" accept="image/*" style="display: none;" onchange="handlePhotoUpload(event)" />
+          <div class="id-body">
+            <div class="id-name">Yulikasari</div>
+            <div class="id-major" data-i18n="id_major">S1 Ekonomi</div>
+            <div class="id-gpa" data-i18n="id_gpa">IPK 3,62</div>
+            <div class="id-univ">Universitas Bangka Belitung</div>
+          </div>
+        </div>
+      </div>
+      <span class="lanyard-hint" data-i18n="lanyard_hint">↔ Sentuh &amp; geser kartu untuk menggoyangkan • Klik foto untuk unggah</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PENGALAMAN KERJA & SUKARELAWAN -->
+  <section id="pengalaman">
+    <span class="section-tag" data-i18n="exp_tag">Rekam Jejak</span>
+    <h2 class="section-title" data-i18n="exp_title">Pengalaman Kerja &amp; Lapangan</h2>
+
+    <div class="grid-2">
+      <!-- Pengalaman 1 -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Kantor Desa Beluluk</h3>
+            <div class="card-subtitle" data-i18n="exp1_role">Staf Administrasi &amp; Dukungan Operasional Kegiatan (Magang)</div>
+          </div>
+          <span class="card-meta" data-i18n="exp1_meta">Jul 2025 – Nov 2025 • Beluluk, Bangka Tengah</span>
+        </div>
+        <ul>
+          <li data-i18n="exp1_b1">Mendukung Kasi Kesejahteraan dalam pendataan, verifikasi kelengkapan berkas, dan penyaluran bantuan beras Bulog di bawah pengawasan instansi terkait.</li>
+          <li data-i18n="exp1_b2">Menyusun rencana kebutuhan serta mengelola logistik dan kelengkapan dokumen untuk mendukung kelancaran berbagai kegiatan dan rapat koordinasi tingkat desa.</li>
+          <li data-i18n="exp1_b3">Mengelola basis data Rencana Kerja Pemerintah Desa (RKPDes) dan sistem pengarsipan dokumen fisik maupun digital menggunakan Microsoft Excel dan Word.</li>
+          <li data-i18n="exp1_b4">Menyusun notulensi rapat koordinasi serta memastikan tindak lanjut administrasi berjalan tepat waktu.</li>
+        </ul>
+      </article>
+
+      <!-- Pengalaman 2 -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Posyandu Manunggal</h3>
+            <div class="card-subtitle" data-i18n="exp2_role">Kader &amp; Koordinator Pendataan Lapangan (Sukarelawan)</div>
+          </div>
+          <span class="card-meta" data-i18n="exp2_meta">Okt 2025 – Des 2025 • Beluluk, Bangka Tengah</span>
+        </div>
+        <ul>
+          <li data-i18n="exp2_b1">Membangun komunikasi aktif dan melakukan pendekatan langsung bersama tim Puskesmas untuk mendata serta mengedukasi 5–6 Kartu Keluarga binaan dan warga lansia.</li>
+          <li data-i18n="exp2_b2">Mengumpulkan, merekapitulasi, dan memverifikasi data rutin sekitar 50 peserta per bulan sebagai bahan evaluasi dan pemantauan program kesehatan masyarakat.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: PENGALAMAN RISET & BUKTI -->
+  <section id="riset">
+    <span class="section-tag" data-i18n="res_tag">Riset &amp; Pencapaian</span>
+    <h2 class="section-title" data-i18n="res_title">Proyek Riset Rantai Pasok</h2>
+
+    <div class="card research-box">
+      <div>
+        <div class="card-header">
+          <div>
+            <h3 class="card-title" data-i18n="res_name">Strategi Inovatif Pengembangan Usaha Perdagangan Ikan Laut Segar di Pasar Pagi Pangkalpinang</h3>
+            <div class="card-subtitle" data-i18n="res_role">Tim Peneliti • Pangkalpinang, Bangka Belitung</div>
+          </div>
+          <span class="card-meta">2024</span>
+        </div>
+        <ul>
+          <li data-i18n="res_b1">Melakukan riset pasar dan survei langsung kepada para pedagang untuk memetakan alur rantai pasok, perilaku konsumen, serta fluktuasi harga komoditas pangan.</li>
+          <li data-i18n="res_b2">Menganalisis data ekonomi menggunakan perangkat lunak statistik dan merumuskan rekomendasi strategi pengembangan usaha yang berhasil meraih <strong>Peringkat 10 Besar Kompetisi Tingkat Kampus</strong>.</li>
+        </ul>
+      </div>
+
+      <!-- Kotak Bukti Sertifikat & Dokumentasi -->
+      <div class="evidence-preview">
+        <div class="evidence-thumb" id="certThumbBox">
+          <strong style="font-size: 1.02rem; margin-bottom: 0.3rem;" data-i18n="res_award">🏆 Peringkat 10 Besar</strong>
+          <span style="font-size: 0.83rem;" data-i18n="res_award_sub">Kompetisi Riset Tingkat Kampus (2024)</span>
+        </div>
+        <button class="btn-primary" style="width: 100%;" onclick="openModal()" data-i18n="res_btn">
+          Lihat / Unggah Bukti Sertifikat
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: PUBLIKASI ILMIAH -->
+  <section id="publikasi">
+    <span class="section-tag" data-i18n="pub_tag">Karya Akademik</span>
+    <h2 class="section-title" data-i18n="pub_title">Publikasi Ilmiah &amp; Buku</h2>
+
+    <div class="grid-2">
+      <!-- Jurnal -->
+      <article class="card">
+        <div class="card-header">
+          <span class="card-subtitle" data-i18n="pub1_type">Jurnal Artikel (Penulis Pertama)</span>
+          <span class="card-meta">Moneter • Vol. 3(3), 352–362</span>
+        </div>
+        <h3 class="card-title" style="margin-bottom: 0.6rem;">
+          "Analisis Dinamis Hubungan Antara Kepadatan Penduduk, PDRB Per Kapita, dan Ketimpangan Wilayah di Indonesia"
+        </h3>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 0.9rem;">
+          <strong data-i18n="pub_author">Penulis:</strong> Yulikasari &amp; Samsuddin, M. A.<br />
+          <strong>DOI:</strong> 10.61132/moneter.v3i3.1594
+        </p>
+        <a href="https://doi.org/10.61132/moneter.v3i3.1594" target="_blank" rel="noopener noreferrer" class="btn-outline" style="display: inline-block; padding: 0.45rem 0.95rem; font-size: 0.83rem;" data-i18n="pub_doi">
+          Buka Tautan DOI ↗
+        </a>
+      </article>
+
+      <!-- Buku -->
+      <article class="card">
+        <div class="card-header">
+          <span class="card-subtitle" data-i18n="pub2_type">Buku (Kontributor Penulis)</span>
+          <span class="card-meta">ISBN: 978-634-246-359-8</span>
+        </div>
+        <h3 class="card-title" style="margin-bottom: 0.6rem;">
+          Ekonomi Pembangunan Wilayah Kepulauan dan Pesisir
+        </h3>
+        <p style="font-size: 0.88rem; color: var(--text-secondary);">
+          <strong data-i18n="pub_publisher">Penerbit:</strong> Widina Media Utama<br />
+          <span data-i18n="pub2_desc">Berperan dalam pengumpulan data primer melalui wawancara langsung dengan pelaku usaha perikanan (nelayan) dan penyebaran kuesioner lapangan.</span>
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: KETERAMPILAN -->
+  <section id="keahlian">
+    <span class="section-tag" data-i18n="skill_tag">Kompetensi</span>
+    <h2 class="section-title" data-i18n="skill_title">Keterampilan &amp; Perangkat Lunak</h2>
+
+    <div class="grid-3">
+      <!-- Software -->
+      <div class="card">
+        <h3 class="card-title" data-i18n="skill_cat1">Perangkat Lunak</h3>
+        <div class="badge-group">
+          <span class="badge">Microsoft Excel</span>
+          <span class="badge">Microsoft Word</span>
+          <span class="badge">Microsoft PowerPoint</span>
+          <span class="badge">Google Docs</span>
+          <span class="badge">Google Sheets</span>
+          <span class="badge">Google Drive</span>
+          <span class="badge">EViews</span>
+          <span class="badge">Canva</span>
+        </div>
+      </div>
+
+      <!-- Hard Skills -->
+      <div class="card">
+        <h3 class="card-title" data-i18n="skill_cat2">Keahlian Teknis (Hard Skills)</h3>
+        <div class="badge-group">
+          <span class="badge" data-i18n="hs_1">Riset Pasar &amp; Analisis Data</span>
+          <span class="badge" data-i18n="hs_2">Koordinasi Distribusi &amp; Logistik</span>
+          <span class="badge" data-i18n="hs_3">Pemetaan Rantai Pasok</span>
+          <span class="badge" data-i18n="hs_4">Pengelolaan Dokumen &amp; Pelaporan</span>
+          <span class="badge" data-i18n="hs_5">Entri &amp; Verifikasi Data</span>
+        </div>
+      </div>
+
+      <!-- Soft Skills -->
+      <div class="card">
+        <h3 class="card-title" data-i18n="skill_cat3">Keahlian Interpersonal (Soft Skills)</h3>
+        <div class="badge-group">
+          <span class="badge" data-i18n="ss_1">Ketelitian Tinggi</span>
+          <span class="badge" data-i18n="ss_2">Kerja Sama Tim</span>
+          <span class="badge" data-i18n="ss_3">Pemecahan Masalah</span>
+          <span class="badge" data-i18n="ss_4">Adaptabilitas</span>
+          <span class="badge" data-i18n="ss_5">Disiplin</span>
+          <span class="badge" data-i18n="ss_6">Berorientasi pada Target</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: HUBUNGI SAYA (Tidak Ganda: Kiri = Email & Kesiapan Kerja, Kanan = Pesan Langsung ke WhatsApp) -->
+  <section id="kontak">
+    <span class="section-tag" data-i18n="contact_tag">Kontak</span>
+    <h2 class="section-title" data-i18n="contact_title">Hubungi Saya</h2>
+
+    <div class="grid-2">
+      <!-- Kiri: Email & Info Mobilitas -->
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom: 0.55rem;" data-i18n="contact_sub">Siap Berkontribusi &amp; Ditempatkan di Seluruh Indonesia</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.25rem;" data-i18n="contact_desc">
+          Terbuka untuk peluang karier di bidang administrasi operasional, logistik &amp; rantai pasok, maupun riset data ekonomi.
+        </p>
+
+        <div class="contact-item">
+          <div>
+            <div style="font-size: 0.76rem; color: var(--text-secondary);">Email</div>
+            <strong id="emailText">
+yulikas241@gmail.com</strong>
+          </div>
+          <div style="display: flex; gap: 0.4rem;">
+            <button class="toggle-btn" onclick="editContact('email')" title="Ubah Email">✎</button>
+            <button class="toggle-btn" onclick="copyEmail()" id="copyBtn" data-i18n="btn_copy">Salin Email</button>
+          </div>
+        </div>
+
+        <div class="contact-item" style="margin-bottom: 0;">
+          <div>
+            <div style="font-size: 0.76rem; color: var(--text-secondary);" data-i18n="loc_label">Domisili &amp; Mobilitas</div>
+            <strong data-i18n="loc_val">Bangka Belitung (Siap Relokasi Nasional)</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kanan: Form Pesan Cepat Langsung ke WhatsApp -->
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem;">
+          <h3 class="card-title" data-i18n="form_title">Kirim Pesan via WhatsApp</h3>
+          <button class="toggle-btn" onclick="editContact('wa')" title="Atur Nomor WhatsApp" data-i18n="btn_set_wa">⚙ Atur No. WA</button>
+        </div>
+        <form onsubmit="sendWhatsApp(event)">
+          <div class="form-group">
+            <label for="senderName" data-i18n="form_name">Nama / Perusahaan</label>
+            <input type="text" id="senderName" placeholder="Contoh: HRD PT Logistik Nusantara" required />
+          </div>
+          <div class="form-group">
+            <label for="senderMessage" data-i18n="form_msg">Pesan Singkat</label>
+            <textarea id="senderMessage" rows="3" placeholder="Tuliskan informasi lowongan atau jadwal wawancara..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%;" data-i18n="form_submit">Kirim Pesan ke WhatsApp ↗</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Yulikasari, S.E. — <span data-i18n="footer_text">Portofolio Profesional</span>
+  </footer>
+
+  <!-- MODAL BUKTI RISET -->
+  <div class="modal-backdrop" id="evidenceModal" onclick="closeModalOnBg(event)">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="card-title" data-i18n="modal_title">Bukti Sertifikat &amp; Dokumentasi Riset (2024)</h3>
+        <button class="modal-close" onclick="closeModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="cert-placeholder" id="modalCertPreview">
+        <img src="sertifikat.jpg" alt="Sertifikat Riset"  />
+      </div>
+      <div style="display: flex; gap: 0.65rem;">
+        <button class="btn-primary" style="flex: 1;" onclick="document.getElementById('certUploadInput').click()" data-i18n="modal_upload">Unggah Gambar Sertifikat</button>
+        <button class="btn-outline" style="flex: 1;" onclick="closeModal()" data-i18n="modal_close">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Toggle Tema Terang / Gelap
+    const themeToggle = document.getElementById("themeToggle");
+    const htmlEl = document.documentElement;
+
+    themeToggle.addEventListener("click", () => {
+      const current = htmlEl.getAttribute("data-theme");
+      const next = current === "light" ? "dark" : "light";
+      htmlEl.setAttribute("data-theme", next);
+      themeToggle.textContent = next === "light" ? "☀ Terang" : "🌙 Gelap";
+    });
+
+    // 2. Interaktif Lanyard Swing Physics (Mendukung Touch Layar HP & Mouse)
+    const lanyard = document.getElementById("lanyardCard");
+    let isDragging = false;
+    let startX = 0;
+    let angle = 0;
+    let velocity = 2.5; // Ayunan lembut awal agar langsung terlihat hidup
+
+    function startDrag(clientX) {
+      isDragging = true;
+      startX = clientX;
+    }
+
+    function moveDrag(clientX) {
+      if (!isDragging) return;
+      const dx = clientX - startX;
+      angle = Math.max(-24, Math.min(24, dx * 0.25));
+      lanyard.style.transform = `rotate(${angle}deg)`;
+    }
+
+    function endDrag() {
+      if (isDragging) {
+        isDragging = false;
+        velocity = -angle * 0.16;
+      }
+    }
+
+    // Mouse events
+    lanyard.addEventListener("mouseenter", () => {
+      if (!isDragging) velocity = 7;
+    });
+    lanyard.addEventListener("mousedown", (e) => startDrag(e.clientX));
+    window.addEventListener("mousemove", (e) => moveDrag(e.clientX));
+    window.addEventListener("mouseup", endDrag);
+
+    // Touch events (HP / Tablet)
+    lanyard.addEventListener("touchstart", (e) => {
+      if (e.touches.length > 0) startDrag(e.touches[0].clientX);
+    }, { passive: true });
+    window.addEventListener("touchmove", (e) => {
+      if (isDragging && e.touches.length > 0) moveDrag(e.touches[0].clientX);
+    }, { passive: true });
+    window.addEventListener("touchend", endDrag);
+
+    function animateLanyard() {
+      if (!isDragging) {
+        const springForce = -0.075 * angle;
+        velocity = (velocity + springForce) * 0.94;
+        angle += velocity;
+        lanyard.style.transform = `rotate(${angle.toFixed(2)}deg)`;
+      }
+      requestAnimationFrame(animateLanyard);
+    }
+    animateLanyard();
+
+    // 3. Unggah Foto Profil & Sertifikat Langsung dari Galeri HP/Laptop (Tersimpan di Browser Lokal)
+    function handlePhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById("profilePhotoImg").src = e.target.result;
+        try { localStorage.setItem("yuli_photo", e.target.result); } catch (err) {}
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleCertUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const imgTag = `<img src="${e.target.result}" alt="Sertifikat Riset" />`;
+        document.getElementById("modalCertPreview").innerHTML = imgTag;
+        document.getElementById("certThumbBox").innerHTML = imgTag;
+        try { localStorage.setItem("yuli_cert", e.target.result); } catch (err) {}
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // 4. Atur Email & Nomor WhatsApp Secara Mandiri
+    let waNumber = "6283175246256";
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedPhoto = localStorage.getItem("yuli_photo");
+      if (savedPhoto) document.getElementById("profilePhotoImg").src = savedPhoto;
+
+      const savedCert = localStorage.getItem("yuli_cert");
+      if (savedCert) {
+        const imgTag = `<img src="${savedCert}" alt="Sertifikat Riset" />`;
+        document.getElementById("modalCertPreview").innerHTML = imgTag;
+        document.getElementById("certThumbBox").innerHTML = imgTag;
+      }
+
+      const savedEmail = localStorage.getItem("yuli_email");
+      if (savedEmail) document.getElementById("emailText").textContent = savedEmail;
+
+      const savedWa = localStorage.getItem("yuli_wa");
+      if (savedWa) waNumber = savedWa;
+    });
+
+    function editContact(type) {
+      if (type === "email") {
+        const current = document.getElementById("emailText").textContent;
+        const next = prompt("Masukkan alamat Email Anda:", current);
+        if (next && next.trim()) {
+          document.getElementById("emailText").textContent = next.trim();
+          localStorage.setItem("yuli_email", next.trim());
+        }
+      } else if (type === "wa") {
+        const next = prompt("Masukkan nomor WhatsApp Anda (awali dengan 62, contoh: 6281234567890):", waNumber);
+        if (next && next.trim()) {
+          waNumber = next.replace(/[^0-9]/g, "");
+          localStorage.setItem("yuli_wa", waNumber);
+          alert("Nomor WhatsApp berhasil diperbarui!");
+        }
+      }
+    }
+
+    function copyEmail() {
+      const email = document.getElementById("emailText").textContent;
+      navigator.clipboard.writeText(email);
+      const btn = document.getElementById("copyBtn");
+      btn.textContent = currentLang === "id" ? "Tersalin!" : "Copied!";
+      setTimeout(() => {
+        btn.textContent = translations[currentLang].btn_copy;
+      }, 2000);
+    }
+
+    function sendWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById("senderName").value;
+      const msg = document.getElementById("senderMessage").value;
+      const text = `Halo Yulikasari, perkenalkan saya ${name}.
+
+${msg}`;
+      window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    // 5. Modal Bukti Riset
+    const modal = document.getElementById("evidenceModal");
+    function openModal() { modal.classList.add("open"); }
+    function closeModal() { modal.classList.remove("open"); }
+    function closeModalOnBg(e) { if (e.target === modal) closeModal(); }
+
+    // 6. Bilingual Toggle (ID / EN Lengkap Seluruh Bagian)
+    const translations = {
+      id: {
+        nav_home: "Beranda",
+        nav_exp: "Pengalaman",
+        nav_research: "Proyek & Riset",
+        nav_pub: "Publikasi",
+        nav_skills: "Keahlian",
+        nav_contact: "Hubungi Saya",
+        hero_badge: "Operasional Logistik • Administrasi • Riset Ekonomi",
+        hero_title: "Halo, Saya <span>Yulikasari</span>",
+        hero_desc: "Lulusan S1 Ekonomi Universitas Bangka Belitung dengan pengalaman mendukung penyaluran logistik pangan (beras Bulog), riset rantai pasok komoditas, serta analisis data ekonomi. Terbiasa mengelola pendataan lapangan, verifikasi dokumen, dan pelaporan terstruktur menggunakan Microsoft Office. Teliti, adaptif, berorientasi pada target, dan siap ditempatkan di seluruh wilayah operasional Indonesia.",
+        hero_cta_contact: "Hubungi Saya",
+        hero_cta_exp: "Lihat Pengalaman",
+        photo_badge: "Ganti Foto",
+        id_major: "S1 Ekonomi",
+        id_gpa: "IPK 3,62",
+        lanyard_hint: "↔ Sentuh & geser kartu untuk menggoyangkan • Klik foto untuk unggah",
+        exp_tag: "Rekam Jejak",
+        exp_title: "Pengalaman Kerja & Lapangan",
+        exp1_role: "Staf Administrasi & Dukungan Operasional Kegiatan (Magang)",
+        exp1_meta: "Jul 2025 – Nov 2025 • Beluluk, Bangka Tengah",
+        exp1_b1: "Mendukung Kasi Kesejahteraan dalam pendataan, verifikasi kelengkapan berkas, dan penyaluran bantuan beras Bulog di bawah pengawasan instansi terkait.",
+        exp1_b2: "Menyusun rencana kebutuhan serta mengelola logistik dan kelengkapan dokumen untuk mendukung kelancaran berbagai kegiatan dan rapat koordinasi tingkat desa.",
+        exp1_b3: "Mengelola basis data Rencana Kerja Pemerintah Desa (RKPDes) dan sistem pengarsipan dokumen fisik maupun digital menggunakan Microsoft Excel dan Word.",
+        exp1_b4: "Menyusun notulensi rapat koordinasi serta memastikan tindak lanjut administrasi berjalan tepat waktu.",
+        exp2_role: "Kader & Koordinator Pendataan Lapangan (Sukarelawan)",
+        exp2_meta: "Okt 2025 – Des 2025 • Beluluk, Bangka Tengah",
+        exp2_b1: "Membangun komunikasi aktif dan melakukan pendekatan langsung bersama tim Puskesmas untuk mendata serta mengedukasi 5–6 Kartu Keluarga binaan dan warga lansia.",
+        exp2_b2: "Mengumpulkan, merekapitulasi, dan memverifikasi data rutin sekitar 50 peserta per bulan sebagai bahan evaluasi dan pemantauan program kesehatan masyarakat.",
+        res_tag: "Riset & Pencapaian",
+        res_title: "Proyek Riset Rantai Pasok",
+        res_name: "Strategi Inovatif Pengembangan Usaha Perdagangan Ikan Laut Segar di Pasar Pagi Pangkalpinang",
+        res_role: "Tim Peneliti • Pangkalpinang, Bangka Belitung",
+        res_b1: "Melakukan riset pasar dan survei langsung kepada para pedagang untuk memetakan alur rantai pasok, perilaku konsumen, serta fluktuasi harga komoditas pangan.",
+        res_b2: "Menganalisis data ekonomi menggunakan perangkat lunak statistik dan merumuskan rekomendasi strategi pengembangan usaha yang berhasil meraih <strong>Peringkat 10 Besar Kompetisi Tingkat Kampus</strong>.",
+        res_award: "🏆 Peringkat 10 Besar",
+        res_award_sub: "Kompetisi Riset Tingkat Kampus (2024)",
+        res_btn: "Lihat / Unggah Bukti Sertifikat",
+        pub_tag: "Karya Akademik",
+        pub_title: "Publikasi Ilmiah & Buku",
+        pub1_type: "Jurnal Artikel (Penulis Pertama)",
+        pub_author: "Penulis:",
+        pub_doi: "Buka Tautan DOI ↗",
+        pub2_type: "Buku (Kontributor Penulis)",
+        pub_publisher: "Penerbit:",
+        pub2_desc: "Berperan dalam pengumpulan data primer melalui wawancara langsung dengan pelaku usaha perikanan (nelayan) dan penyebaran kuesioner lapangan.",
+        skill_tag: "Kompetensi",
+        skill_title: "Keterampilan & Perangkat Lunak",
+        skill_cat1: "Perangkat Lunak",
+        skill_cat2: "Keahlian Teknis (Hard Skills)",
+        skill_cat3: "Keahlian Interpersonal (Soft Skills)",
+        hs_1: "Riset Pasar & Analisis Data",
+        hs_2: "Koordinasi Distribusi & Logistik",
+        hs_3: "Pemetaan Rantai Pasok",
+        hs_4: "Pengelolaan Dokumen & Pelaporan",
+        hs_5: "Entri & Verifikasi Data",
+        ss_1: "Ketelitian Tinggi",
+        ss_2: "Kerja Sama Tim",
+        ss_3: "Pemecahan Masalah",
+        ss_4: "Adaptabilitas",
+        ss_5: "Disiplin",
+        ss_6: "Berorientasi pada Target",
+        contact_tag: "Kontak",
+        contact_title: "Hubungi Saya",
+        contact_sub: "Siap Berkontribusi & Ditempatkan di Seluruh Indonesia",
+        contact_desc: "Terbuka untuk peluang karier di bidang administrasi operasional, logistik & rantai pasok, maupun riset data ekonomi.",
+        btn_copy: "Salin Email",
+        loc_label: "Domisili & Mobilitas",
+        loc_val: "Bangka Belitung (Siap Relokasi Nasional)",
+        form_title: "Kirim Pesan via WhatsApp",
+        btn_set_wa: "⚙ Atur No. WA",
+        form_name: "Nama / Perusahaan",
+        form_msg: "Pesan Singkat",
+        form_submit: "Kirim Pesan ke WhatsApp ↗",
+        footer_text: "Portofolio Profesional",
+        modal_title: "Bukti Sertifikat & Dokumentasi Riset (2024)",
+        modal_upload: "Unggah Gambar Sertifikat",
+        modal_close: "Tutup"
+      },
+      en: {
+        nav_home: "Home",
+        nav_exp: "Experience",
+        nav_research: "Research",
+        nav_pub: "Publications",
+        nav_skills: "Skills",
+        nav_contact: "Contact",
+        hero_badge: "Logistics Operations • Administration • Economic Research",
+        hero_title: "Hello, I'm <span>Yulikasari</span>",
+        hero_desc: "Bachelor of Economics graduate from Universitas Bangka Belitung with hands-on experience supporting food logistics distribution (Bulog rice), commodity supply chain research, and economic data analysis. Skilled in field data collection, document verification, and structured reporting using Microsoft Office. Detail-oriented, adaptable, target-driven, and ready for nationwide placement across Indonesia.",
+        hero_cta_contact: "Contact Me",
+        hero_cta_exp: "View Experience",
+        photo_badge: "Change Photo",
+        id_major: "B.Sc. in Economics",
+        id_gpa: "GPA 3.62 / 4.00",
+        lanyard_hint: "↔ Touch & drag card to swing • Tap photo to upload",
+        exp_tag: "Track Record",
+        exp_title: "Work & Field Experience",
+        exp1_role: "Administrative & Operational Support Staff (Intern)",
+        exp1_meta: "Jul 2025 – Nov 2025 • Beluluk, Central Bangka",
+        exp1_b1: "Supported the Head of Welfare in data collection, document verification, and Bulog rice aid distribution under relevant institutional supervision.",
+        exp1_b2: "Planned resource needs and managed logistics and documentation to support smooth village-level events and coordination meetings.",
+        exp1_b3: "Managed the Village Government Work Plan (RKPDes) database and physical/digital document archiving using Microsoft Excel and Word.",
+        exp1_b4: "Drafted coordination meeting minutes and ensured timely administrative follow-ups.",
+        exp2_role: "Field Data Coordinator & Cadre (Volunteer)",
+        exp2_meta: "Oct 2025 – Dec 2025 • Beluluk, Central Bangka",
+        exp2_b1: "Built active communication and conducted direct outreach with the community health center (Puskesmas) team to record and educate 5–6 assisted households and elderly residents.",
+        exp2_b2: "Collected, recapitulated, and verified routine data for approximately 50 participants per month for public health program monitoring and evaluation.",
+        res_tag: "Research & Achievement",
+        res_title: "Supply Chain Research Project",
+        res_name: "Innovative Business Development Strategy for Fresh Marine Fish Trading at Pasar Pagi Pangkalpinang",
+        res_role: "Research Team Member • Pangkalpinang, Bangka Belitung",
+        res_b1: "Conducted market research and direct trader surveys to map supply chain flows, consumer behavior, and food commodity price fluctuations.",
+        res_b2: "Analyzed economic data using statistical software and formulated business development strategy recommendations, achieving <strong>Top 10 in the Campus-Level Competition</strong>.",
+        res_award: "🏆 Top 10 Finalist",
+        res_award_sub: "Campus-Level Research Competition (2024)",
+        res_btn: "View / Upload Certificate Proof",
+        pub_tag: "Academic Works",
+        pub_title: "Journal & Book Publications",
+        pub1_type: "Journal Article (First Author)",
+        pub_author: "Authors:",
+        pub_doi: "Open DOI Link ↗",
+        pub2_type: "Book (Contributing Author)",
+        pub_publisher: "Publisher:",
+        pub2_desc: "Contributed to primary data collection through direct interviews with fishery business actors (fishermen) and field questionnaire distribution.",
+        skill_tag: "Competencies",
+        skill_title: "Skills & Software",
+        skill_cat1: "Software & Tools",
+        skill_cat2: "Technical Skills (Hard Skills)",
+        skill_cat3: "Interpersonal Skills (Soft Skills)",
+        hs_1: "Market Research & Data Analysis",
+        hs_2: "Distribution & Event Logistics",
+        hs_3: "Supply Chain Mapping",
+        hs_4: "Document Management & Reporting",
+        hs_5: "Data Entry & Verification",
+        ss_1: "High Attention to Detail",
+        ss_2: "Teamwork",
+        ss_3: "Problem Solving",
+        ss_4: "Adaptability",
+        ss_5: "Discipline",
+        ss_6: "Target-Oriented",
+        contact_tag: "Contact",
+        contact_title: "Contact Me",
+        contact_sub: "Ready to Contribute & Relocate Nationwide across Indonesia",
+        contact_desc: "Open to career opportunities in operational administration, logistics & supply chain, and economic data research.",
+        btn_copy: "Copy Email",
+        loc_label: "Location & Mobility",
+        loc_val: "Bangka Belitung (Open to Nationwide Relocation)",
+        form_title: "Send Message via WhatsApp",
+        btn_set_wa: "⚙ Set WA No.",
+        form_name: "Name / Company",
+        form_msg: "Short Message",
+        form_submit: "Send via WhatsApp ↗",
+        footer_text: "Professional Portfolio",
+        modal_title: "Research Certificate & Documentation (2024)",
+        modal_upload: "Upload Certificate Image",
+        modal_close: "Close"
+      }
+    };
+
+    let currentLang = "id";
+    document.getElementById("langToggle").addEventListener("click", () => {
+      currentLang = currentLang === "id" ? "en" : "id";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[currentLang][key]) {
+          el.innerHTML = translations[currentLang][key];
+        }
+      });
+    });
+  </script>
+</body>
+</html>
